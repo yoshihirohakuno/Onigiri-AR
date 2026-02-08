@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Hand-Food AR (Onigiri)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based Augmented Reality experience where you can spawn and eat a giant 3D Onigiri using your hands and face. Built with React, Three.js, and MediaPipe.
 
-Currently, two official plugins are available:
+## 🌟 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Gesture Spawning (Easy Mode)**: Simply bring your two hands close together in front of the camera to spawn a 3D Onigiri. No complex gestures required.
+- **Hand Tracking**: The Onigiri follows your hand position in 3D space.
+- **Face & Mouth Tracking**: Detects your mouth to simulate eating.
+- **Interactive Eating**:
+  - Bring the onigiri very close to your mouth to take a bite.
+  - The model shrinks as you eat it.
+  - **Holding Mechanic**: If you pull the onigiri away before finishing it, it regrows to its full size, allowing you to hold it.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React + TypeScript + Vite
+- **3D Engine**: Three.js (@react-three/fiber, @react-three/drei)
+- **Computer Vision**: MediaPipe (Hand Landmarker, Face Landmarker)
+- **Styling**: CSS Modules
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. **Open in Browser**
+   - Navigate to `http://localhost:5173`
+   - **Allow Camera Access** when prompted.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🎮 How to Play
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. **Start**: Click the colored "Start" button (e.g., "v7 Holding Fix").
+2. **Spawn**: Raise both hands and bring them close together (distance < 0.4). The onigiri will appear between them.
+3. **Eat**: Bring the onigiri close to your mouth. You will see it shrink.
+4. **Hold**: Move it away to stop eating; it will return to normal size.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🔍 Troubleshooting
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **No Camera**: Ensure your browser has permission and no other app is using the camera.
+- **Lag**: This app requires a GPU. Performance may vary on mobile devices or older laptops.
+- **Debug Mode**: Click "Debug ON" to see tracking status and detected gestures.
